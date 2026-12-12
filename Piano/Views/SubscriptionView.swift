@@ -34,7 +34,7 @@ struct SubscriptionView: View {
                     Text("• Unlock rolled chords")
                 }
                 FeatureRowView(icon: "scope", title: String(localized: "More Chord Identification Options")) {
-                    Text("• Identify multiple chords simultaneously")
+                    Text("• Identify advanced chords")
                     Text("• Identify chords in a selected key")
                 }
                 FeatureRowView(icon: "paintbrush", title: String(localized: "Customization")) {

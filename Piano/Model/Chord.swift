@@ -23,8 +23,8 @@ struct Chord: Hashable, Equatable, Codable {
         self.intervals = quality.intervals
     }
     
-    static func chordsFrom(midiNotes: Set<Int>, in key: PitchClass) -> [Chord] {
-        var chords: [Chord] = []
+    static func chordFrom(midiNotes: Set<Int>, in key: PitchClass, advanced: Bool = false) -> Chord? {
+        
         var seenPitchClasses = Set<Int>()
 
         let midiNotes = midiNotes.sorted().filter { seenPitchClasses.insert($0 % 12).inserted }
@@ -35,11 +35,14 @@ struct Chord: Hashable, Equatable, Codable {
             let intervals = Set(midiNotes.map { (($0 - rootMidiNote) % 12 + 12) % 12 })
             let pitchClass = PitchClass(number: rootMidiNote % 12, accidental: key.accidental)
             if let quality = Quality(intervals: intervals) {
-                chords.append(Chord(pitchClass, quality, bassPitchClass: bassPitchClass))
+                return Chord(pitchClass, quality, bassPitchClass: bassPitchClass)
             }
         }
-        
-        return chords
+        if advanced {
+            return Chord(bassPitchClass, intervals: Set(midiNotes.map { (($0 - midiNotes.min()!) % 12 + 12) % 12 }))
+        } else {
+            return nil
+        }
     }
     
 
@@ -168,12 +171,7 @@ extension Intervals {
         
         var base: String = ""
         if hasb3 {
-            if hasb5 {
-                base += "dim"
-                intervals.remove(6)
-            } else {
-                base += "m"
-            }
+            base += "m"
             intervals.remove(3)
         }
         if hasb7 {

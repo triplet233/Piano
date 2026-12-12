@@ -6,7 +6,7 @@ struct SettingsView: View {
     @AppStorage("instrument") var instrument: String = "grand"
     @AppStorage("keyboardVelocity") var keyboardVelocity: Double = 0.7
     @AppStorage("rolledChord") var rolledChord: Bool = false
-    @AppStorage("identifyMultipleChords") var identifyMultipleChords: Bool = false
+    @AppStorage("identifyAdvancedChords") var identifyAdvancedChords: Bool = false
     @AppStorage("metronomeBPM") var metronomeBPM: Double = 90
     @AppStorage("playModeKey") var playModeKey: String = "C"
     @AppStorage("keyboardGain") var keyboardGain: Double = 0.0
@@ -80,14 +80,14 @@ struct SettingsView: View {
                     $0 == true
                 }
                 
-                Toggle(isOn: $identifyMultipleChords) {
-                    Label("Identify Multiple Chords", systemImage: "circle.grid.2x2")
+                Toggle(isOn: $identifyAdvancedChords) {
+                    Label("Identify Advanced Chords", systemImage: "circle.grid.2x2")
                         .subscriptionIcon(show: true)
                 }
-                .onSubscriptionGatedChange($showSubscriptionSheet, of: $identifyMultipleChords) {
+                .onSubscriptionGatedChange($showSubscriptionSheet, of: $identifyAdvancedChords) {
                     $0 == true
                 } onAccepted: { newValue in
-                    appState.setIdentifyMultipleChords(newValue)
+                    appState.setidentifyAdvancedChords(newValue)
                 }
                 
                 VolumeView(label: Text("Keyboard"), range: -12...6, volume: $keyboardGain)

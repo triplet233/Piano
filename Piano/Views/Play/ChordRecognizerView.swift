@@ -11,15 +11,13 @@ struct ChordRecognizerView: View {
     @Environment(\.touchPlay) private var touchPlay
     @Environment(\.appState) private var appState
     
-    var chords: [Chord] {
-        let detectedChords = Chord.chordsFrom(
+    var chord: Chord? {
+        Chord.chordFrom(
             midiNotes: vpiano.highlightedMidiNotes,
-            in: appState.playModeKey
+            in: appState.playModeKey,
+            advanced: appState.identifyAdvancedChords && vpiano.highlightedMidiNotes.count >= 3
         )
 
-        return appState.identifyMultipleChords
-            ? detectedChords
-            : Array(detectedChords.prefix(1))
     }
     
     var body: some View {
@@ -28,22 +26,21 @@ struct ChordRecognizerView: View {
                 
                 Spacer()
                 
-                if chords.isEmpty {
+                if let chord {
+                    Text(chord.description)
+                        .foregroundStyle(Color.accentColor)
+                        .font(isLarge ? .system(size: 72) : .largeTitle)
+                        .monospaced()
+                        .scaleEffect(isPlaying ? 0.9 : 1)
+                        .animation(.easeOut(duration: 0.1), value: isPlaying)
+                        .contentShape(Rectangle())
+                        .gesture(TapChordGesture(isPressed: $isPlaying, notes: vpiano.highlightedMidiNotes, touchPlay: touchPlay))
+                        
+                } else {
                     Text("-")
                         .foregroundStyle(.secondary)
                 }
                 
-                ForEach(chords, id: \.self) { chord in
-                    Text(chord.description)
-                }
-                .foregroundStyle(Color.accentColor)
-                .font(isLarge ? .system(size: 72) : .largeTitle)
-                .monospaced()
-                .scaleEffect(isPlaying ? 0.9 : 1)
-                .animation(.easeOut(duration: 0.1), value: isPlaying)
-                .contentShape(Rectangle())
-                .gesture(TapChordGesture(isPressed: $isPlaying, notes: vpiano.highlightedMidiNotes, touchPlay: touchPlay))
-                    
                 Spacer()
             }
             

@@ -8,21 +8,21 @@ enum Constants {
 class AppStateManager {
 
     var playModeKey: PitchClass
-    var identifyMultipleChords: Bool
+    var identifyAdvancedChords: Bool
     
     init() {
         let defaultPlayModeKey = UserDefaults.standard.string(forKey: "playModeKey") ?? "C"
         playModeKey = PitchClass(rawValue: defaultPlayModeKey) ?? .C
         
-        identifyMultipleChords = UserDefaults.standard.bool(forKey: "identifyMultipleChords")
+        identifyAdvancedChords = UserDefaults.standard.bool(forKey: "identifyAdvancedChords")
     }
     
     func setPlayModeKey(_ content: String) {
         playModeKey = PitchClass(rawValue: content) ?? .C
     }
     
-    func setIdentifyMultipleChords(_ value: Bool) {
-        identifyMultipleChords = value
+    func setidentifyAdvancedChords(_ value: Bool) {
+        identifyAdvancedChords = value
     }
 
 }
