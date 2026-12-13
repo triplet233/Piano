@@ -163,14 +163,14 @@ extension Intervals {
         let hasb3 = self.contains(3)
         let has3 = self.contains(4)
         let has4 = self.contains(5)
-        let hasb5 = self.contains(6)
+//        let hasb5 = self.contains(6)
         let has5 = self.contains(7)
         let has6 = self.contains(9)
         let hasb7 = self.contains(10)
         let has7 = self.contains(11)
         
         var base: String = ""
-        if hasb3 {
+        if hasb3 && !has3 {
             base += "m"
             intervals.remove(3)
         }
