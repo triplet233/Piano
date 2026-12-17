@@ -1,6 +1,10 @@
 import SwiftUI
 import SwiftData
 
+#if os(iOS)
+import UIKit
+#endif
+
 @main
 struct Chord_MasterApp: App {
     
@@ -17,6 +21,7 @@ struct Chord_MasterApp: App {
     
     init() {
         UserDefaults.standard.register(defaults: defaultSettings)
+
     }
     
     var body: some Scene {
@@ -41,12 +46,14 @@ struct Chord_MasterApp: App {
         .onChange(of: scenePhase) { _, newPhase in
             switch newPhase {
             case .active:
-#if !os(macOS)
+#if os(iOS)
                 Task {
                     try? await Task.sleep(for: .seconds(0.5))
                     audio.startAudioSession()
                     audio.startAudioEngine()
                 }
+
+                UIApplication.shared.isIdleTimerDisabled = true
 #endif
             default:
                 break
@@ -80,17 +87,6 @@ extension EnvironmentValues {
     @Entry var audio = AudioManager()
     @Entry var touchPlay: TouchPlayManager?
     @Entry var appState = AppStateManager()
-}
-
-#if os(iOS)
-import UIKit
-#endif
-
-@MainActor
-func preventScreenDimming(isEnabled: Bool) {
-    #if os(iOS)
-    UIApplication.shared.isIdleTimerDisabled = isEnabled
-    #endif
 }
 
 

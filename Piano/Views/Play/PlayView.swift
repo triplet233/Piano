@@ -100,7 +100,7 @@ struct PlayView: View {
             if [.learn, .challenge].contains(new) {
                 audio.metronome.stopTask()
             }
-            preventScreenDimming(isEnabled: new == .chord ? true : false)
+     
         }
         .onChange(of: scenePhase) { _, newPhase in
             if selectedScreen == .keyboardAndChord, newPhase == .background {
@@ -110,7 +110,7 @@ struct PlayView: View {
         .onDisappear {
             audio.sampler.stopAllNotes()
             audio.metronome.stopTask()
-            preventScreenDimming(isEnabled: false)
+
         }
         .sheet(isPresented: $showChallengeSheet) {
             NavigationStack {
